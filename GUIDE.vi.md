@@ -1,67 +1,149 @@
 # Hướng dẫn sử dụng
 
-[English](GUIDE.md) · [README](README.vi.md)
+[English](GUIDE.md) · [README](README.vi.md) · [Trang Academy](https://opc-os.one/plugins/agent-academy-team/)
 
-Hướng dẫn này dùng cho phiên bản `0.5.0`. Xem demo trên [trang Academy của OpcOS](https://opc-os.one/plugins/agent-academy-team/).
+Các lệnh dưới đây dùng [bản phát hành công khai v0.5.0](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0).
 
-## Yêu cầu và cài đặt
+## Yêu cầu trước khi cài
 
-Để xuất Office, cần Python 3 và OfficeCLI có trong `PATH`; kiểm tra bằng `python --version` và `officecli --version`. Bài thử cục bộ dùng OfficeCLI 1.0.164. Nếu thiếu công cụ, xem hướng dẫn cài của chính công cụ. Kiểm giáo án và phân giải đường không cần OfficeCLI. Lớp học và công cụ chuyên biệt có thể cần thêm thành phần riêng; xem tài liệu tương ứng.
+- Cài Git và công cụ dòng lệnh của nền tảng đang dùng. Kiểm tra bằng `git --version` và `claude --version` hoặc `codex --version`.
+- Cài Python 3.10 trở lên để kiểm giáo án và xuất học liệu. Môi trường do OpcOS quản lý khai báo Python 3.12. Kiểm tra bằng `python --version`.
+- Để xuất Word và PowerPoint, cài [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) rồi chạy `officecli --version` trong cùng cửa sổ dòng lệnh. Bản đã dùng trong đợt thử trên Windows là OfficeCLI 1.0.164. Dùng Word và PowerPoint để rà bản xuất trước khi chia sẻ.
+- Máy chủ lớp học tùy chọn dùng bộ công cụ Rust khai báo trong [classroom/rust-toolchain.toml](classroom/rust-toolchain.toml).
 
-### Cài riêng
+## Cài từ GitHub
 
-Sao kho theo tag hoặc tải ZIP và `release-manifest.json` từ cùng một [bản phát hành GitHub](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0). Trên Windows, chạy `Get-FileHash -Algorithm SHA256 ./agent-academy-team-0.5.0.zip` rồi đối chiếu với mã của ZIP trong danh mục trước khi giải nén. Giữ khóa học và dữ liệu học viên ngoài thư mục cài và bản lưu của plugin.
+Chạy từ thư mục cha nơi muốn đặt bản sao. Giữ nguyên đường dẫn này để danh mục plugin (marketplace) trên máy tìm được bản sao.
 
 ```sh
-git clone --branch v0.5.0 https://github.com/OPC-VN/agent-academy-team-public.git agent-academy-team
+git clone --branch v0.5.0 --single-branch https://github.com/OPC-VN/agent-academy-team-public.git agent-academy-team
+git -C agent-academy-team describe --tags --exact-match HEAD
+```
+
+Lệnh thứ hai phải in `v0.5.0`. Khi mở bản sao tại tag, trạng thái `detached HEAD` là bình thường. Để làm bảng chương trình, báo cáo chấm hoặc chạy kiểm thử Python, chạy `python -m pip install -r ./agent-academy-team/requirements-authoring.txt` từ cùng thư mục cha, bằng môi trường Python sẽ dùng cho Academy.
+
+### Claude Code
+
+```sh
 claude plugin marketplace add ./agent-academy-team
 claude plugin install agent-academy-team@agent-academy-team
+claude plugin list --json
 ```
 
-Với Codex, chạy `codex plugin marketplace add ./agent-academy-team` rồi `codex plugin add agent-academy-team@agent-academy-team`. Nếu dùng ZIP, thay đường ví dụ bằng thư mục giải nén. Kiểm phiên bản đang dùng sau khi đổi nguồn cài. Claude Code đã được thử cài mới và cập nhật trên Windows. Codex đã đọc được chín skill từ marketplace cục bộ.
+Kiểm mục Academy đã bật và có phiên bản `0.5.0`. Mở phiên Claude Code mới để thử các skill.
 
-### Cài cùng OpcOS
-
-Dùng checkout Academy ở `plugins/agent-academy-team` tính từ [gốc OpcOS](https://github.com/OPC-VN/opcos). Chạy hai tác vụ sau từ `OPCOS_ROOT`. Chọn `-Tool codex` cho Codex hoặc `-Tool claude` cho Claude Code.
-
-```powershell
-pwsh -NoProfile -File system/operations/tasks/register-marketplace.ps1 -Tool claude -Marketplace agent-academy-team
-pwsh -NoProfile -File system/operations/tasks/install-plugin.ps1 -Tool claude -Marketplace agent-academy-team -Name agent-academy-team -Refresh
-```
-
-Với Antigravity, xem trước kế hoạch đồng bộ của OpcOS bằng `system/workshop/upstream/sync-skills.ps1`. Rà các mục dự kiến thay đổi trước khi áp dụng. Có thể dùng công cụ Office và chấm từ thư mục skill đã đồng bộ. Máy chủ lớp học dùng bản checkout đầy đủ.
-
-### Cập nhật bản cài đang dùng
-
-Lưu khóa học đang làm ở workspace. Trỏ nguồn cài cục bộ tới tag hoặc ZIP đã xác minh rồi cập nhật plugin trong nền tảng đang sử dụng. Phân giải lại vai trò `materials` từ cùng gốc workspace và xuất thử giáo án mẫu để kiểm đường ghi. Dùng [danh sách phụ thuộc Python](requirements-authoring.txt) với trình Python của Academy khi chạy workbook, chấm hoặc kiểm thử.
-
-## Workspace
-
-Sao `skills/course-design/assets/WORKSPACE-README.md` thành `README.md` ở gốc một workspace riêng. Điều chỉnh ánh xạ vai trò sang đường tương đối mà không đưa dữ liệu cá nhân vào plugin. Để xem đường curriculum mà không tạo hay di chuyển tệp:
+### Codex
 
 ```sh
-python -B scripts/academy_paths.py curriculum --workspace <root>
+codex plugin marketplace add ./agent-academy-team
+codex plugin add agent-academy-team@agent-academy-team
+codex plugin list --marketplace agent-academy-team
 ```
 
-Thay `<root>` bằng đường workspace. Khi chuyển workspace, mang README theo và trỏ cấu hình về gốc mới. Trong OpcOS, vai trò `academy_workspace` đọc từ `paths.json` tính theo `OPCOS_ROOT`. Có thể dùng `WS_AGENT_ACADEMY_TEAM` để chọn một workspace khác. Kiểm đường trả về trước khi lưu. Lưu hồ sơ học viên cần bật rõ.
+Kiểm trạng thái đã cài rồi mở phiên Codex mới. Muốn kiểm phiên bản trong mã nguồn tại tag, mở [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) trong bản sao và tìm `"version": "0.5.0"`.
 
-## Giáo án và học liệu Office
-
-Nguồn giả lập ở `tests/course_materials/fixtures/LESSON-PLAN.md`. Sao vào workspace để thử, thay nội dung mẫu và chỉ đặt `status: approved` sau khi giảng viên phụ trách duyệt. Thay `<lesson-plan>` và `<output-dir>` bằng đường phù hợp:
+Để đăng ký danh mục trực tiếp từ GitHub, dùng hai lệnh sau thay cho cách đăng ký bản sao cục bộ ở trên. Giữ checkout nếu cần chạy các script của repo.
 
 ```sh
-python -B scripts/course_materials.py validate <lesson-plan>
-python -B scripts/course_materials.py publish <lesson-plan> --output-dir <output-dir> --audience learner --types syllabus slides
+codex plugin marketplace add OPC-VN/agent-academy-team-public --ref v0.5.0
+codex plugin add agent-academy-team@agent-academy-team
 ```
 
-Hai loại trên tạo đề cương Word và một PowerPoint cho mỗi buổi. Chọn `instructor` cho bản giảng viên; các loại khác gồm `lesson-plan`, `lab-guide` và `reading`. Không dùng tên đầu ra đã tồn tại: công cụ từ chối ghi đè. Có thể dùng ánh xạ mẫu; kiểm riêng lỗi mẫu và bản mặc định. Nếu ánh xạ lỗi, bản mặc định vẫn có thể đã được tạo, vì vậy mã lỗi không có nghĩa là chưa có tệp nào.
+### Antigravity
 
-Rà nội dung, đối tượng, bố cục và ghi chú bằng ứng dụng đích trước khi chia sẻ. Bài thử trên Windows đã mở, sửa, lưu và mở lại đề cương và slide mẫu trong Word và PowerPoint. Đã xem bố cục hồ sơ giả lập trong bản kết xuất từ Office. Nhập thay đổi thủ công đã duyệt trở lại giáo án nguồn trước khi sinh lại. [Ví dụ ngoại tuyến](docs/media/workflow-demo.html) chỉ dùng nội dung giả lập.
+Bản phát hành có danh mục định dạng Claude và tệp khai báo Codex. Chạy `agy plugin --help` để xem các lệnh mà phiên bản đang dùng hỗ trợ. Nếu có hỗ trợ chuyển đổi plugin Claude, truyền thư mục đã clone vào lệnh `agy plugin install ./agent-academy-team`. Dùng `agy plugin list` để xem bản cài và kiểm tra đủ chín skill cùng các tệp đi kèm. Đường chuyển đổi này chưa được kiểm chứng đầu cuối cho bản 0.5.0. Có thể đọc [hướng dẫn từng skill](#các-skill) trong bản sao và chạy trực tiếp các lệnh bên dưới.
 
-## Bài làm và chấm dự án
+### Với bản OpcOS đang dùng
 
-Giao cho agent đề bài, tiêu chí và minh chứng trong workspace được kiểm soát. Bắt đầu từ [skill chấm dự án](skills/project-grading/SKILL.md). Kiểm bản nháp bằng `python -B skills/project-grading/scripts/build_evaluation_docx.py --input <review.json> --check`. Khi giảng viên đã kiểm minh chứng và đặt `confirmed` thành true, thay `--check` bằng `--output <report.docx>`. Với bài Power BI, xem [tài liệu lấy minh chứng theo công cụ](skills/project-grading/references/power-bi.md).
+Nếu đã có bản OpcOS được quản lý, Academy có thể dùng workspace đã cấu hình ở đó. Nếu bản đang dùng có `system/operations/tasks/register-marketplace.ps1` và `install-plugin.ps1`, chỉ dùng hai tác vụ này khi danh mục trên máy trỏ Academy đến đúng bản sao công khai ở `plugins/agent-academy-team`. Trường hợp khác, cài riêng như trên rồi chọn workspace Academy. Xem [bản đồ hệ sinh thái](ECOSYSTEM.md) để biết các công cụ tùy chọn.
 
-## Kiểm tra
+## Cập nhật và kiểm bản cài
 
-Tại bản sao kho chạy `python -B -m unittest discover -s tests -t .` để kiểm bộ test. Kết quả phụ thuộc công cụ tùy chọn và phiên bản ứng viên. Test không thay thế việc giảng viên duyệt, nghiệm thu bằng ứng dụng Office hay quyết định phát hành.
+Dùng đúng tag trên [trang phát hành GitHub](https://github.com/OPC-VN/agent-academy-team-public/releases). Lưu thay đổi mã nguồn cục bộ và lưu học liệu đang làm vào workspace trước khi đổi tag. Từ thư mục cha đã dùng ở trên, chạy các lệnh sau và thay `v0.5.0` bằng tag đã phát hành mà bạn muốn dùng khi nâng cấp.
+
+```sh
+git -C agent-academy-team fetch origin tag v0.5.0
+git -C agent-academy-team switch --detach v0.5.0
+git -C agent-academy-team describe --tags --exact-match HEAD
+```
+
+Với Claude Code, chạy `claude plugin marketplace update agent-academy-team`, sau đó chạy `claude plugin update agent-academy-team@agent-academy-team`. Với Codex, chạy lại `codex plugin add agent-academy-team@agent-academy-team`. Nếu Codex vẫn dùng bản cũ, chạy `codex plugin remove agent-academy-team@agent-academy-team` rồi chạy lại `plugin add`. Mở phiên mới, kiểm các skill đã hiện rồi chạy lại ví dụ đầu tiên.
+
+## Thư mục tạo khi cài
+
+Nền tảng quản lý bản cài hoặc bộ nhớ đệm plugin. Đặt giáo án, tệp xuất và hồ sơ học viên trong workspace riêng do bạn quản lý. Bước cài plugin chưa tạo workspace. Khi chưa cấu hình, bản sao Git có thể dùng đường dẫn dự phòng dưới `workspaces/`, thư mục được Git bỏ qua. Bản cài trong bộ nhớ đệm cần chọn workspace rõ ràng.
+
+Khi biên dịch máy chủ lớp học, Cargo tạo `classroom/target/`. Máy chủ lưu dữ liệu phiên ở đường dẫn của vai trò `classroom` hoặc tại `--data-dir` nếu đã chỉ định. OpcOS có thể chuẩn bị môi trường biên soạn khai báo trong [`opcos-runtime.json`](opcos-runtime.json).
+
+## Chọn workspace
+
+Sao chép [mẫu workspace](skills/course-design/assets/WORKSPACE-README.md) thành `README.md` ở ngay gốc workspace. Sửa mục JSON `paths` bên dưới dấu `<!-- academy-workspace -->`. Dùng đường dẫn tương đối và dấu gạch xuôi, ví dụ `Courses/Design` cho `curriculum` và `Courses/Delivery` cho `materials`. Các vai trò còn lại là `academy`, `assessments`, `classroom`, `grading` và `learners`. Chạy từ gốc repo sau khi thay đường dẫn mẫu bằng đường dẫn thật.
+
+```sh
+python -B scripts/academy_paths.py materials --workspace "path/to/workspace"
+```
+
+Lệnh in đường dẫn mà chưa tạo thư mục. `--workspace` có ưu tiên cao hơn biến môi trường `WS_AGENT_ACADEMY_TEAM`. Cấu hình cũ qua `ACADEMY_WORK` giữ cách bố trí trước đây. Khi chưa chọn qua các cách trên, OpcOS có thể lấy vùng `academy_workspace` từ `paths.json` của bản đã cấu hình. Khi dời workspace, dời cả README và cập nhật đường dẫn gốc. Chỉ lưu hồ sơ học viên khi bật rõ bằng `--allow-learner-storage` hoặc `ACADEMY_SAVE_LEARNERS=1`.
+
+## Ví dụ đầu tiên và học liệu Office
+
+Mở [ví dụ hai buổi ngoại tuyến](docs/media/workflow-demo.html) hoặc đề nghị agent dùng `course-design` để giải thích cách [giáo án giả lập](tests/course_materials/fixtures/LESSON-PLAN.md) nối mục tiêu, hoạt động và minh chứng. Có thể chạy trực tiếp từ gốc repo. Thay đường dẫn đầu ra mẫu bằng một thư mục mới trong workspace.
+
+```sh
+python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md
+python -B scripts/course_materials.py publish tests/course_materials/fixtures/LESSON-PLAN.md --output-dir "path/to/workspace/demo-output" --audience learner --types syllabus slides
+```
+
+Bước kiểm giáo án chạy được khi chưa có OfficeCLI. Bước xuất tạo đề cương Word chỉnh sửa được và một tệp PowerPoint mỗi buổi. Chọn `instructor` cho học liệu dành cho giảng viên. Các loại khác gồm `lesson-plan`, `lab-guide` và `reading`. Công cụ xuất từ chối ghi đè tệp đã có. Nếu áp mẫu thất bại, xem kết quả lệnh và kiểm các tệp đã được tạo. Rà đối tượng, nội dung và định dạng trong ứng dụng đích trước khi chia sẻ.
+
+Khi làm khóa học của mình, sao chép [mẫu giáo án](skills/course-design/assets/LESSON-PLAN.md) vào workspace. Đặt `status: approved` sau khi giảng viên duyệt. Ghi các chỉnh sửa đã duyệt vào giáo án nguồn trước khi xuất lại.
+
+## Các skill
+
+| Skill | Dùng để |
+| --- | --- |
+| [course-design](skills/course-design/SKILL.md) | Thiết kế khóa học và chuẩn bị học liệu có thể chỉnh sửa. |
+| [instructional-design-frameworks](skills/instructional-design-frameworks/SKILL.md) | Chọn và vận dụng khung thiết kế giảng dạy. |
+| [exam-design](skills/exam-design/SKILL.md) | Soạn đề, đáp án, tiêu chí chấm và câu hỏi luyện tập. |
+| [project-grading](skills/project-grading/SKILL.md) | Rà dự án đã nộp theo tiêu chí và minh chứng. |
+| [resume-review](skills/resume-review/SKILL.md) | Góp ý CV cho học viên hoặc người được cố vấn. |
+| [classroom-roles](skills/classroom-roles/SKILL.md) | Dùng vai lớp học và quy tắc lượt nói. |
+| [course-cheatsheet-site](skills/course-cheatsheet-site/SKILL.md) | Dựng trang tra cứu nhanh cho khóa học. |
+| [literature-review](skills/literature-review/SKILL.md) | Lập kế hoạch và tổng hợp tài liệu nghiên cứu. |
+| [scholar-evaluation](skills/scholar-evaluation/SKILL.md) | Đánh giá một công trình học thuật. |
+
+## Lớp học
+
+Máy chủ lớp học là tùy chọn. Dùng bản sao đầy đủ cùng Rust và Cargo để thử bộ sinh phản hồi giả lập trên bản biên dịch gỡ lỗi. Thay đường dẫn ví dụ bằng đường dẫn tuyệt đối tới thư mục trong workspace. Xem [tài liệu lớp học](classroom/README.md) để biết thẻ vai, kiểm cấu trúc dữ liệu và cách chạy.
+
+```sh
+cd classroom
+cargo run --locked -q -p academy-classroom -- check-schemas
+cargo run --locked -q -p academy-classroom -- serve --mode standalone --engine fake --data-dir "<đường dẫn tuyệt đối tới workspace>/classroom-demo"
+```
+
+Lệnh mở máy chủ cục bộ với phản hồi giả lập. Giữ riêng mã vào phiên và dùng Ctrl+C để dừng máy chủ sau khi thử.
+
+## Chấm bài và bảo vệ dữ liệu
+
+Đưa đề bài, tiêu chí chấm và minh chứng cho agent trong workspace có kiểm soát quyền. Bắt đầu với [skill chấm dự án](skills/project-grading/SKILL.md) và [mẫu đánh giá giả lập](skills/project-grading/assets/project-review.example.json). Kiểm tra bản nháp JSON bằng `python -B skills/project-grading/scripts/build_evaluation_docx.py --input "path/to/review.json" --check`. Khi giảng viên đã đối chiếu minh chứng và đặt `confirmed` thành true, thay `--check` bằng `--output "path/to/report.docx"`. Xem [hướng dẫn minh chứng Power BI](skills/project-grading/references/power-bi.md) nếu cần.
+
+Giữ thông tin nhận dạng, bài nộp, điểm, đáp án và ghi chú giảng viên ngoài bản sao công khai. Dùng dữ liệu giả lập cho demo và kiểm thử chia sẻ. Xin giảng viên duyệt trước khi gửi nhận xét hoặc chuyển học liệu dành riêng cho giảng viên sang bản giao người học.
+
+## Cấu trúc repo
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| [`skills/`](skills/) | Mỗi quy trình có một `SKILL.md`. Skill có thể chứa mẫu trong `assets/`, phương pháp chi tiết trong `references/` và lệnh hỗ trợ trong `scripts/`. |
+| [`scripts/`](scripts/) | Lệnh tìm đường dẫn workspace, tạo bảng chương trình, xuất học liệu và đóng gói bản phát hành. |
+| [`classroom/`](classroom/) | Thẻ vai, cấu trúc dữ liệu, ví dụ và máy chủ Rust tùy chọn. |
+| [`docs/`](docs/) | Trang giới thiệu và bản trình diễn giả lập. |
+| [`tests/`](tests/) | Kiểm thử tự động, dữ liệu giả lập và ca đánh giá skill. |
+| `.claude-plugin/`, `.codex-plugin/` | Khai báo danh mục và plugin của các nền tảng. |
+
+## Xử lý lỗi và kiểm thử
+
+- Nếu chưa thấy Academy, kiểm đường dẫn bản sao và nguồn của danh mục, sau đó xem danh sách plugin và mở phiên mới. Cùng tên danh mục có thể đã được đăng ký từ một đường dẫn khác.
+- Nếu lệnh tìm đường dẫn báo thiếu vai trò hoặc có nhiều kết quả, sửa README ở workspace rồi chạy lại trước khi ghi. Chuyển đầu vào khỏi các đường dẫn được bảo vệ hoặc chuyển hướng.
+- Nếu `publish` không tìm thấy OfficeCLI, chạy `officecli --version` trong cùng cửa sổ dòng lệnh. Nếu tệp đầu ra trùng tên, chọn thư mục trống. Nếu áp mẫu lỗi, xem thông báo và các tệp đã xuất.
+- Chạy `python -B -m unittest discover -s tests -t .` từ gốc repo để kiểm thử Python. Trong `classroom/`, chạy `cargo test --workspace --locked` để kiểm thử Rust. Rà học liệu đầu ra trong ứng dụng đích.
