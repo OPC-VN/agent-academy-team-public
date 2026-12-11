@@ -28,7 +28,7 @@ Chín skill hỗ trợ thiết kế khóa học, khung giảng dạy, ra đề, 
 
 ## Ví dụ
 
-[Ví dụ hai buổi ngoại tuyến](docs/media/workflow-demo.html) minh họa mục tiêu, hoạt động và minh chứng. [Tệp phát hành](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0) có mẫu Office chỉnh sửa được, tạo từ giáo án giả lập.
+Mẫu **Ứng dụng AI Agent với Gemini và Antigravity** có hai buổi, tổng 150 phút. Người học chốt yêu cầu và ca kiểm trong Gemini, sau đó duyệt kế hoạch, dựng công cụ kiểm giáo án và đối chiếu đầu ra với Antigravity. [Giáo án nguồn](docs/media/ai-agent/LESSON-PLAN.md) · [Demo sáu ca chạy cục bộ](https://opc-os.one/plugins/agent-academy-team/media/workflow-demo.html) · [Giáo án Word và hai bộ PowerPoint](https://opc-os.one/plugins/agent-academy-team/ho-so/)
 
 ## OpcOS
 
