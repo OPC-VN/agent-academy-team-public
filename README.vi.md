@@ -12,7 +12,11 @@ Bắt đầu từ giáo án có cấu trúc, nối mục tiêu với hoạt đ�
 
 ## Cài đặt
 
-Dùng ZIP từ [bản phát hành v0.5.0](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0) hoặc sao kho theo tag tương ứng. Đối chiếu mã SHA-256 của ZIP trong danh mục phát hành trước khi cài. Xuất Word và PowerPoint cần Python và OfficeCLI. Xem [hướng dẫn cài đặt và workspace](GUIDE.vi.md).
+Sao kho GitHub công khai tại [tag v0.5.0](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0). Đăng ký bản sao với Claude Code hoặc Codex theo [hướng dẫn cài đặt và workspace](GUIDE.vi.md).
+
+```sh
+git clone --branch v0.5.0 --single-branch https://github.com/OPC-VN/agent-academy-team-public.git agent-academy-team
+```
 
 ## Cách dùng
 
@@ -20,7 +24,7 @@ Chuẩn bị `LESSON-PLAN.md` đã duyệt, kiểm tra giáo án, chọn đối 
 
 ## Các skill
 
-Chín skill hỗ trợ thiết kế khóa học, khung giảng dạy, ra đề, chấm dự án, nhận xét CV, vai lớp học, trang tra cứu, tổng quan tài liệu và đánh giá học thuật. [Hướng dẫn](GUIDE.vi.md) mô tả cách chấm và công cụ Power BI tùy chọn.
+Chín skill hỗ trợ thiết kế khóa học, khung giảng dạy, ra đề, chấm dự án, nhận xét CV, vai lớp học, trang tra cứu, tổng quan tài liệu và đánh giá học thuật. Xem [danh mục skill trong hướng dẫn](GUIDE.vi.md#các-skill) để chọn đúng quy trình.
 
 ## Ví dụ
 
@@ -28,7 +32,11 @@ Chín skill hỗ trợ thiết kế khóa học, khung giảng dạy, ra đề, 
 
 ## OpcOS
 
-Có thể cài riêng Academy hoặc cài cùng [OpcOS](https://github.com/OPC-VN/opcos). Bản đồ workspace tính đường cho từng vai trò từ gốc đã chọn. Xem [bản đồ hệ sinh thái](ECOSYSTEM.md) để chọn công cụ hỗ trợ và biết cách bàn giao đầu ra.
+Có thể cài riêng Academy hoặc dùng cùng bản OpcOS đang có. Khai báo thư mục cho từng vai trò tính từ gốc workspace đã chọn. Xem [bản đồ hệ sinh thái](ECOSYSTEM.md) để chọn công cụ hỗ trợ và biết cách bàn giao đầu ra.
+
+## Engine và model
+
+Các skill Academy dùng mô hình ngôn ngữ của nền tảng agent đang chạy. [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache-2.0) xuất Word và PowerPoint có thể chỉnh sửa. [Máy chủ lớp học](classroom/README.md) là thành phần tùy chọn, có bộ sinh phản hồi giả lập để thử cục bộ.
 
 ## Tác giả
 

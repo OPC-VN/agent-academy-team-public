@@ -12,7 +12,11 @@ Start from a structured lesson plan, connect objectives to activities and eviden
 
 ## Installation
 
-Use the [v0.5.0 release](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0) or check out its tag. Verify the ZIP against the release manifest before installing. Python and OfficeCLI are needed to generate Word and PowerPoint. Follow the [installation and workspace guide](GUIDE.md).
+Clone the public GitHub repository at the [v0.5.0 tag](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0). Register the checkout in Claude Code or Codex using the [installation and workspace guide](GUIDE.md).
+
+```sh
+git clone --branch v0.5.0 --single-branch https://github.com/OPC-VN/agent-academy-team-public.git agent-academy-team
+```
 
 ## Usage
 
@@ -20,7 +24,7 @@ Create an approved `LESSON-PLAN.md`, validate it, choose the intended audience, 
 
 ## Skills
 
-The nine skills cover course design, instructional frameworks, exams, project grading, CV review, classroom roles, quick-reference sites, literature review and scholarly evaluation. See the [guide](GUIDE.md) for the grading workflow and optional Power BI evidence tools.
+The nine skills cover course design, instructional frameworks, exams, project grading, CV review, classroom roles, quick-reference sites, literature review and scholarly evaluation. See the [skill directory in the guide](GUIDE.md#skills) for what each skill does.
 
 ## Demo
 
@@ -28,7 +32,11 @@ See the [offline two-session example](docs/media/workflow-demo.html) for objecti
 
 ## OpcOS
 
-Use Academy standalone or with [OpcOS](https://github.com/OPC-VN/opcos). The workspace map resolves roles relative to the selected root. See the [ecosystem map](ECOSYSTEM.md) for optional tools and handoffs.
+Use Academy standalone or with an existing OpcOS installation. Map workspace roles to folders under your selected root. See the [ecosystem map](ECOSYSTEM.md) for optional tools and handoffs.
+
+## Engine and model
+
+Academy skills run in your selected agent host, which supplies the language model. [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache-2.0) generates editable Word and PowerPoint output. The optional [classroom server](classroom/README.md) has a simulated engine for local trials.
 
 ## Author
 
