@@ -87,11 +87,11 @@ The resolver prints a path without creating folders. An explicit `--workspace` t
 
 ## First demo and Office output
 
-Open the [offline two-session demo](docs/media/workflow-demo.html) or ask your agent to use `course-design` to explain how the synthetic [lesson plan](tests/course_materials/fixtures/LESSON-PLAN.md) connects goals, learning activities and evidence. You can run the following directly from the repository root. Replace the example output path with a new directory inside your workspace.
+Open the [Gemini and Antigravity demo](https://opc-os.one/plugins/agent-academy-team/media/workflow-demo.html) or use `course-design` to review the [source lesson plan](docs/media/ai-agent/LESSON-PLAN.md). The [sample materials page](https://opc-os.one/plugins/agent-academy-team/en/ho-so/) has the edited instructor guide and slide decks. The following commands generate basic editable Office materials from the same source. Run them from the repository root and choose a new output folder in your workspace.
 
 ```sh
-python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md
-python -B scripts/course_materials.py publish tests/course_materials/fixtures/LESSON-PLAN.md --output-dir "path/to/workspace/demo-output" --audience learner --types syllabus slides
+python -B scripts/course_materials.py validate docs/media/ai-agent/LESSON-PLAN.md
+python -B scripts/course_materials.py publish docs/media/ai-agent/LESSON-PLAN.md --output-dir "path/to/workspace/demo-output" --audience learner --types syllabus slides
 ```
 
 Validation works without OfficeCLI. Publishing creates an editable Word syllabus and one PowerPoint file per session. Choose `instructor` for instructor content. Other types include `lesson-plan`, `lab-guide` and `reading`. The publisher refuses to overwrite existing filenames. Check the exit status and inspect any files already created if a template fails. Review audience, formatting and content in the target applications before sharing.

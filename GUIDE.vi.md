@@ -87,11 +87,11 @@ Lệnh in đường dẫn mà chưa tạo thư mục. `--workspace` có ưu tiê
 
 ## Ví dụ đầu tiên và học liệu Office
 
-Mở [ví dụ hai buổi ngoại tuyến](docs/media/workflow-demo.html) hoặc đề nghị agent dùng `course-design` để giải thích cách [giáo án giả lập](tests/course_materials/fixtures/LESSON-PLAN.md) nối mục tiêu, hoạt động và minh chứng. Có thể chạy trực tiếp từ gốc repo. Thay đường dẫn đầu ra mẫu bằng một thư mục mới trong workspace.
+Mở [demo lớp Gemini và Antigravity](https://opc-os.one/plugins/agent-academy-team/media/workflow-demo.html) hoặc dùng `course-design` để rà [giáo án nguồn](docs/media/ai-agent/LESSON-PLAN.md). [Trang học liệu mẫu](https://opc-os.one/plugins/agent-academy-team/ho-so/) có giáo án giảng viên và slide đã biên tập. Lệnh dưới đây dùng nguồn đó để tạo bản xuất Office cơ bản. Chạy từ gốc repo và thay đường dẫn đầu ra bằng một thư mục mới trong workspace.
 
 ```sh
-python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md
-python -B scripts/course_materials.py publish tests/course_materials/fixtures/LESSON-PLAN.md --output-dir "path/to/workspace/demo-output" --audience learner --types syllabus slides
+python -B scripts/course_materials.py validate docs/media/ai-agent/LESSON-PLAN.md
+python -B scripts/course_materials.py publish docs/media/ai-agent/LESSON-PLAN.md --output-dir "path/to/workspace/demo-output" --audience learner --types syllabus slides
 ```
 
 Bước kiểm giáo án chạy được khi chưa có OfficeCLI. Bước xuất tạo đề cương Word chỉnh sửa được và một tệp PowerPoint mỗi buổi. Chọn `instructor` cho học liệu dành cho giảng viên. Các loại khác gồm `lesson-plan`, `lab-guide` và `reading`. Công cụ xuất từ chối ghi đè tệp đã có. Nếu áp mẫu thất bại, xem kết quả lệnh và kiểm các tệp đã được tạo. Rà đối tượng, nội dung và định dạng trong ứng dụng đích trước khi chia sẻ.

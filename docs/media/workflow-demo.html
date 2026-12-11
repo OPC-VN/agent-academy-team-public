@@ -1,9 +1,135 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ví dụ giáo án hai buổi</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:3rem auto;padding:0 1.5rem;color:#20232a}h1,h2{line-height:1.2}table{border-collapse:collapse;width:100%}td,th{padding:.6rem;text-align:left;border-bottom:1px solid #ccd1da}a{color:#005b7c}</style></head><body>
-<p><a href="../index.html">← Agent Academy Team</a></p>
-<h1>Ví dụ giáo án hai buổi</h1>
-<p>Đây là minh họa tổng hợp để xem ngoại tuyến, không phải dữ liệu học viên hay tệp Office được xuất tự động.</p>
-<table><thead><tr><th>Buổi</th><th>Hoạt động</th><th>Minh chứng</th></tr></thead><tbody><tr><td>S01 · 60 phút</td><td>Phân loại và giải thích mức ưu tiên.</td><td>Bảng phân loại.</td></tr><tr><td>S02 · 60 phút</td><td>Lập lịch tuần và chừa thời gian dự phòng.</td><td>Kế hoạch tuần.</td></tr></tbody></table>
-<h2>Kiểm trước khi bàn giao</h2><p>Đối chiếu mục tiêu, thời lượng và nội dung với giáo án; giữ ghi chú giảng viên và đáp án ở bản dành cho giảng viên. Người phụ trách duyệt sản phẩm trước khi chia sẻ.</p>
-<hr><h2>Two-session example</h2><p>A synthetic, offline illustration: learners classify priorities in session one, then create and revise a weekly plan in session two. The instructor reviews learning objectives, timing and audience-specific content before sharing.</p>
-</body></html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thực hành AI Agent với Gemini và Antigravity · Academy</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f0f6fc;color:#10243c;font:16px/1.58 system-ui,sans-serif}
+    main{max-width:1050px;margin:auto;padding:26px 22px 52px}
+    a{color:#1258ad} h1{font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.06;margin:.5rem 0 1rem}
+    h2{margin:.15rem 0 .5rem;font-size:1.32rem}
+    .hero{margin:19px 0 19px;padding:clamp(18px,4vw,38px);background:#10243c;color:#fff;border-radius:19px}
+    .hero p{color:#d8e6f4;max-width:64ch}.tag{color:#66ded2;font-weight:700}
+    .steps,.tool{display:grid;gap:15px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+    .card{border:1px solid #d2dfec;border-radius:15px;background:#fff;padding:17px;min-width:0}
+    .cases{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+    button{font:inherit;cursor:pointer;border:1px solid #9cb3ca;padding:7px 11px;background:#fff;color:#153651;border-radius:7px}
+    button.primary{background:#086961;color:#fff;border-color:#086961;font-weight:700;margin:8px 0}
+    textarea{width:100%;min-height:350px;padding:12px;border:1px solid #9cb3ca;border-radius:8px;font:14px/1.45 monospace;white-space:pre}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#173450;font:14px/1.5 monospace}
+    .pass{color:#08645d}.fail{color:#a02c23}.muted{color:#49637f}
+    @media(max-width:660px){.steps,.tool{grid-template-columns:1fr}textarea{min-height:270px}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="../">← Agent Academy Team</a>
+  <header class="hero">
+    <div class="tag">Học liệu mẫu · 2 buổi · 150 phút</div>
+    <h1>Ứng dụng AI Agent với Gemini và Antigravity</h1>
+    <p>Đặc tả một công cụ kiểm giáo án, giao việc trong phạm vi được duyệt và kiểm đầu ra bằng sáu ca có kết quả mong đợi.</p>
+  </header>
+  <div class="steps">
+    <section class="card"><h2>Buổi 1 · Gemini</h2><p>Viết năm quy tắc kiểm và sáu ca kiểm thử. Đối chiếu từng kết quả dự kiến với dữ liệu mẫu trước khi giao cho agent.</p></section>
+    <section class="card"><h2>Buổi 2 · Antigravity</h2><p>Chọn thư mục lab riêng, duyệt kế hoạch, dựng <code>validator.html</code> và kiểm lại đầu ra trong trình duyệt.</p></section>
+  </div>
+  <section aria-labelledby="demo-title" class="card">
+    <h2 id="demo-title">Bấm thử công cụ mẫu</h2>
+    <p class="muted">Dữ liệu nằm trong trang và được kiểm ngay trong trình duyệt. Chọn một ca rồi bấm <b>Kiểm giáo án</b>.</p>
+    <div id="cases" class="cases" aria-label="Ca kiểm thử"></div>
+    <div class="tool">
+      <div>
+        <label for="data"><b>Đầu vào JSON</b></label>
+        <textarea id="data" spellcheck="false" aria-describedby="expect"></textarea>
+        <button id="run" class="primary" type="button">Kiểm giáo án</button>
+      </div>
+      <div>
+        <p id="expect" class="muted"></p>
+        <h2 id="status" role="status" aria-live="polite">Chưa chạy</h2>
+        <pre id="errors"></pre>
+        <ol>
+          <li>R1 · Tên và số phút khai báo hợp lệ.</li>
+          <li>R2 · Mã mục tiêu duy nhất, có minh chứng.</li>
+          <li>R3 · Hoạt động có số phút hợp lệ và tham chiếu đúng mục tiêu.</li>
+          <li>R4 · Tổng thời lượng hoạt động bằng số phút khai báo.</li>
+          <li>R5 · Mọi mục tiêu có ít nhất một hoạt động.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <p class="muted">Biên soạn mới cho Academy dựa trên cách học qua lab trong <a href="https://www.skills.google/focuses/163036?parent=catalog">Get Started with Google Antigravity</a>. Công cụ chỉ kiểm cấu trúc. Giảng viên vẫn rà chất lượng nội dung và minh chứng.</p>
+</main>
+<script>
+  "use strict";
+  const good = {
+    title: "Đặt câu hỏi từ một ngữ liệu ngắn",
+    minutes: 60,
+    outcomes: [{id: "LO1", evidence: "Hai câu hỏi có trích dẫn"}, {id: "LO2", evidence: "Một phản hồi có lý do"}],
+    activities: [{minutes: 35, outcome: "LO1"}, {minutes: 25, outcome: "LO2"}]
+  };
+  const cases = [
+    ["T1 · Hợp lệ", "ĐẠT", () => structuredClone(good)],
+    ["T2 · Thiếu tên", "KHÔNG ĐẠT · R1", () => ({...good, title: ""})],
+    ["T3 · Thiếu minh chứng", "KHÔNG ĐẠT · R2", () => ({...good, outcomes: [good.outcomes[0], {...good.outcomes[1], evidence: ""}]})],
+    ["T4 · Sai mã", "KHÔNG ĐẠT · R3 và R5", () => ({...good, activities: [good.activities[0], {minutes: 25, outcome: "LO9"}]})],
+    ["T5 · Lệch phút", "KHÔNG ĐẠT · R4", () => ({...good, minutes: 70})],
+    ["T6 · Thiếu hoạt động cho mục tiêu", "KHÔNG ĐẠT · R5", () => ({...good, activities: [good.activities[0], {minutes: 25, outcome: "LO1"}]})]
+  ];
+  const box = document.querySelector("#data");
+  const status = document.querySelector("#status");
+  const errors = document.querySelector("#errors");
+  const expected = document.querySelector("#expect");
+  const text = value => typeof value === "string" && value.trim().length > 0;
+  const positiveInt = value => Number.isSafeInteger(value) && value > 0;
+  function inspect(input) {
+    const errs = [];
+    if (!input || typeof input !== "object" || Array.isArray(input)) return ["JSON phải chứa một đối tượng giáo án."];
+    if (!text(input.title) || !positiveInt(input.minutes)) errs.push("R1 · Cần tên và số phút nguyên dương.");
+    const outcomes = Array.isArray(input.outcomes) ? input.outcomes : [];
+    const ids = outcomes.filter(o => o && text(o.id)).map(o => o.id);
+    const known = new Set(ids);
+    if (!outcomes.length || known.size !== outcomes.length ||
+        outcomes.some(o => !o || !/^LO[1-9][0-9]*$/.test(o.id) || !text(o.evidence))) {
+      errs.push("R2 · Cần mục tiêu có mã LO hợp lệ, duy nhất và minh chứng.");
+    }
+    const activities = Array.isArray(input.activities) ? input.activities : [];
+    if (!activities.length || activities.some(a => !a || !positiveInt(a.minutes) || !known.has(a.outcome))) {
+      errs.push("R3 · Kiểm tra số phút và mã mục tiêu trong hoạt động.");
+    }
+    if (positiveInt(input.minutes) && activities.length && activities.every(a => a && positiveInt(a.minutes))) {
+      const sum = activities.reduce((total, a) => total + a.minutes, 0);
+      if (sum !== input.minutes) errs.push("R4 · Tổng thời lượng là " + sum + " thay vì " + input.minutes + " phút.");
+    }
+    const used = new Set(activities.map(a => a?.outcome));
+    const unused = ids.filter(id => !used.has(id));
+    if (unused.length) errs.push("R5 · Chưa có hoạt động cho " + unused.join(", ") + ".");
+    return errs;
+  }
+  function choose(item) {
+    box.value = JSON.stringify(item[2](), null, 2);
+    expected.textContent = "Mong đợi: " + item[1];
+    status.textContent = "Chưa chạy";
+    status.className = "";
+    errors.textContent = "";
+  }
+  for (const item of cases) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = item[0];
+    button.addEventListener("click", () => choose(item));
+    document.querySelector("#cases").append(button);
+  }
+  document.querySelector("#run").addEventListener("click", () => {
+    let result;
+    try { result = inspect(JSON.parse(box.value)); }
+    catch { result = ["JSON không hợp lệ. Kiểm tra ngoặc, dấu phẩy và dấu nháy."]; }
+    status.textContent = result.length ? "KHÔNG ĐẠT" : "ĐẠT";
+    status.className = result.length ? "fail" : "pass";
+    errors.textContent = result.length ? result.join("\n") : "Đủ năm quy tắc. Tiếp tục rà nội dung bằng mắt.";
+  });
+  choose(cases[0]);
+</script>
+</body>
+</html>

@@ -28,7 +28,7 @@ The nine skills cover course design, instructional frameworks, exams, project gr
 
 ## Demo
 
-See the [offline two-session example](docs/media/workflow-demo.html) for objectives, activities and evidence. The [release assets](https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0) include editable Office examples built from the synthetic lesson plan.
+The **AI Agents with Gemini and Antigravity** sample covers two sessions and 150 minutes. Learners define rules and checks with Gemini, then review a plan, build a local lesson validator and test it with Antigravity. [Source lesson plan](docs/media/ai-agent/LESSON-PLAN.md) · [Six-case offline demo](https://opc-os.one/plugins/agent-academy-team/media/workflow-demo.html) · [Editable Word and PowerPoint materials](https://opc-os.one/plugins/agent-academy-team/en/ho-so/)
 
 ## OpcOS
 
