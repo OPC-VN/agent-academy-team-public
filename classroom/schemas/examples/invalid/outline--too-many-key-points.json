@@ -1,0 +1,73 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "slide",
+      "title": "Cảnh 1",
+      "objective": "Nhận diện chỉ số",
+      "key_points": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "source_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "slide",
+      "title": "Cảnh 2",
+      "objective": "Nhận diện chỉ số",
+      "key_points": [
+        "Đầu vào",
+        "Đầu ra"
+      ],
+      "source_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "slide",
+      "title": "Cảnh 3",
+      "objective": "Nhận diện chỉ số",
+      "key_points": [
+        "Đầu vào",
+        "Đầu ra"
+      ],
+      "source_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "slide",
+      "title": "Cảnh 4",
+      "objective": "Nhận diện chỉ số",
+      "key_points": [
+        "Đầu vào",
+        "Đầu ra"
+      ],
+      "source_ids": [
+        "D1"
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "quiz",
+      "title": "Cảnh 5",
+      "objective": "Nhận diện chỉ số",
+      "key_points": [
+        "Đầu vào",
+        "Đầu ra"
+      ],
+      "source_ids": [
+        "D1"
+      ]
+    }
+  ]
+}

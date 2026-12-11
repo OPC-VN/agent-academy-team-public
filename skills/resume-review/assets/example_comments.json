@@ -1,0 +1,14 @@
+[
+  {
+    "overview": "Điểm nháp 6/10. Ví dụ đối chiếu tồn kho nêu rõ việc đã làm. Lần sửa tới, thêm cách tự kiểm kết quả và liên kết xem sản phẩm."
+  },
+  {
+    "anchor": "Tạo bảng kiểm tồn kho",
+    "comment": "Em đã xác nhận lại số dòng thiếu mã bằng bước nào? Bổ sung kết quả kiểm nếu em còn giữ ghi chép.",
+    "match": "first"
+  },
+  {
+    "anchor": "Hồ sơ dự án",
+    "comment": "Đính liên kết xem trước dùng dữ liệu giả lập để người học cùng lớp có thể mở."
+  }
+]

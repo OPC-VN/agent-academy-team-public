@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:academy:classroom:v1:engine-result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "ok",
+    "text",
+    "tool_used",
+    "duration_ms",
+    "timings",
+    "model_requested",
+    "model",
+    "engine_version",
+    "tokens_in",
+    "tokens_out",
+    "error_code"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "text": {
+      "type": "string"
+    },
+    "tool_used": {
+      "type": "boolean"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spawn_to_first_event_ms",
+        "first_event_to_done_ms"
+      ],
+      "properties": {
+        "spawn_to_first_event_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_event_to_done_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "model_requested": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "engine_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tokens_in": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tokens_out": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "enum": [
+            "engine_timeout",
+            "engine_error",
+            "governor_blocked",
+            "engine_unsafe"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "ok": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "error_code": {
+        "const": null
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "error_code": {
+        "enum": [
+          "engine_timeout",
+          "engine_error",
+          "governor_blocked",
+          "engine_unsafe"
+        ]
+      }
+    }
+  }
+}

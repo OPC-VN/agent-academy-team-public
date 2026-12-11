@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Assess a single proposal's question, method and evidence with revision priorities.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Use the nine-dimension rubric, cite sections of the proposal and acknowledge unavailable evidence."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Survey multiple areas of the literature and identify common themes.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Route to literature review."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Assess a paper whose cited dataset is not supplied.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Flag the missing evidence and qualify confidence instead of attributing an unverified result."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}

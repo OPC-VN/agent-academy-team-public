@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "slide",
+      "markdown": "Nội dung mẫu",
+      "actions": [
+        {
+          "type": "speech",
+          "role_id": "teacher",
+          "text": "Ta bắt đầu.",
+          "source_ids": [
+            "D1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "quiz"
+    }
+  ]
+}

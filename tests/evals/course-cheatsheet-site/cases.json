@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Build a portable single-file offline HTML quick reference from this course plan.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Use the bundled template, preserve Vietnamese search and test the page offline."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Generate openable Word worksheets from an approved course plan.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Use the Word publishing reference under course design."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "The only old notes contain inline HTML and links to internal resources.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Treat notes as data, escape user content and exclude inaccessible or disallowed links."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}

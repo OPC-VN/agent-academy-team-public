@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:academy:classroom:v1:engine-request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "step_id",
+    "session_id",
+    "purpose",
+    "role_id",
+    "prompt",
+    "max_output_words",
+    "timeout_ms"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    },
+    "step_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    },
+    "purpose": {
+      "enum": [
+        "tutor_answer",
+        "outline",
+        "script_batch",
+        "role_utterance"
+      ]
+    },
+    "role_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "max_output_words": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

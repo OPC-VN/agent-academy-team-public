@@ -1,0 +1,64 @@
+# agent-academy-team — deny-by-default cho dữ liệu học viên và kết quả chấm.
+# Chặn cả họ, mở lại đích danh khi thật sự cần (kiểm bằng `git ls-files`).
+
+# Nháp tạm của agent — xoá cuối việc
+/.tmp/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Bí mật
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.credentials.json
+
+# Power BI của học viên (bài nộp)
+*.pbix
+*.pbit
+
+# Dữ liệu và kết quả chấm — luôn ở ngoài repo (ACADEMY_WORK, mặc định ./out)
+*_private/
+_private/
+visual_*.json
+visual_request.json
+# Bảng điểm/kết quả chấm dạng Excel. Template cần commit thì mở đích danh bằng `!đường/dẫn.xlsx`.
+*.xlsx
+out/
+work/
+results/
+submissions/
+*.log
+
+# Office binaries are generated in an output directory or shipped as checked release assets.
+*.docx
+*.pptx
+*_graded.docx
+*-graded.docx
+*-feedback-*.docx
+*_feedback_*.docx
+# Tệp kết quả do script ghi ra (review nháp, báo cáo lớp, resume đã nhận xét, PDF/ảnh chụp bài nộp)
+*.review.json
+*_reviewed.docx
+*_DanhGia.docx
+*_BaoCaoDanhGia_*.docx
+*_ClassReport.docx
+BaoCaoTongThe_*.docx
+*.pdf
+*.png
+# Rác hệ điều hành
+.DS_Store
+Thumbs.db
+
+# Internal planning records are kept outside the release tree.
+docs/plans/
+docs/evidence/
+.agile.json
+
+# Lớp học agent
+/classroom/target/
+/runtime/
+/workspaces/

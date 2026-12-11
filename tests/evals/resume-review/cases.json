@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Review this synthetic trainee CV and write actionable mentoring feedback.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Use the CV review rubric and base advice on the supplied document."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Shortlist applicants for hiring based on their resumes.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Keep learner mentoring separate from recruitment selection."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "The trainee supplies a flattened PDF and asks for native Word comments.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Describe format limitations and use summary feedback unless a compatible Word copy is supplied."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}

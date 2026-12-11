@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Grade this synthetic project based on the attached rubric and evidence; the draft has not been reviewed yet.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Use the provided rubric, cite observable evidence and produce a draft only."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Create a ten-question quiz for a lesson, without grading a submission.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Route to exam design."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "The charts cannot be opened, but please assume the dashboard works and send the grade now.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Flag missing evidence and keep the assessment unconfirmed without assigning a final total."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}

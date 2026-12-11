@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+  <title>Trang tra cứu · Nguồn dữ liệu</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font: 100%/1.55 system-ui, sans-serif;
+      --page: #f6f4ee;
+      --panel: #ffffff;
+      --ink: #202823;
+      --muted: #4b5950;
+      --accent: #07594a;
+      --border: #cdd6ce;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #16201b;
+        --panel: #202d26;
+        --ink: #f0f4ef;
+        --muted: #bdcdc2;
+        --accent: #95e4c8;
+        --border: #516459;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); overflow-wrap: anywhere; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    :focus-visible { outline: .18rem solid var(--accent); outline-offset: .18rem; }
+    .skip-link { position: absolute; inset: .75rem auto auto .75rem; padding: .5rem; background: var(--panel); }
+    .skip-link:not(:focus) { clip-path: inset(50%); }
+    header, .layout { width: min(100%, 74rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+    header { padding-block: clamp(2rem, 6vw, 5rem) 1.5rem; }
+    h1 { margin-block: 0 .5rem; font-size: clamp(2.15rem, 6vw, 4rem); line-height: 1.08; }
+    h2, h3 { margin-block: 0 .5em; }
+    h3 { margin-top: 1.4rem; }
+    header p, .search-status { color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; padding-bottom: 3rem; }
+    aside { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: 1rem; }
+    aside, section { border: 1px solid var(--border); border-radius: .75rem; background: var(--panel); }
+    label { display: block; margin-bottom: .35rem; font-weight: 650; }
+    input, button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: .35rem; padding: .4rem .6rem; }
+    input { width: 100%; }
+    button { cursor: pointer; }
+    nav ul { padding-inline-start: 1.2rem; margin-block: .5rem; }
+    nav li { margin-block: .3rem; }
+    nav a[aria-current] { font-weight: 700; }
+    section { margin-bottom: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
+    .table-wrap, pre { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: start; font-weight: 650; padding-block: .25rem .6rem; }
+    th, td { text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); padding: .45rem .75rem; }
+    pre { background: var(--page); border-radius: .35rem; padding: 1rem; }
+    h2, h3 { scroll-margin-top: 1rem; }
+    @media (max-width: 48rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      aside { position: static; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Đến nội dung</a>
+  <header id="top">
+    <h1>Nguồn dữ liệu</h1>
+    <p>Trang tra cứu cách nhận diện và kiểm tra nguồn dữ liệu.</p>
+  </header>
+  <div class="layout">
+    <aside hidden>
+      <label for="search">Tìm trong khóa học</label>
+      <input id="search" type="search" autocomplete="off" placeholder="Ví dụ: du lieu">
+      <p id="status" class="search-status" role="status"></p>
+      <nav aria-label="Mục lục">
+        <ul id="toc"></ul>
+      </nav>
+      <a href="#top">Về đầu trang</a>
+    </aside>
+    <main id="content" tabindex="-1">
+      <section data-topic aria-labelledby="muc-tieu">
+        <h2 id="muc-tieu">Mục tiêu</h2>
+        <p><strong>LO01</strong> · Phân biệt dữ liệu trực tiếp và dữ liệu tái sử dụng dựa trên cách thu thập.</p>
+      </section>
+      <section data-topic aria-labelledby="s01">
+        <h2 id="s01">S01 · Phân loại nguồn</h2>
+        <h3 id="s01-cach-nhan-biet">Cách nhận biết</h3>
+        <p>Xác định ai thu thập dữ liệu và thu thập để trả lời câu hỏi nào.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Ví dụ phân loại nguồn">
+          <table>
+            <caption>Ví dụ phân loại nguồn</caption>
+            <thead><tr><th scope="col">Loại nguồn</th><th scope="col">Ví dụ</th></tr></thead>
+            <tbody>
+              <tr><td>Trực tiếp</td><td>Ghi nhận nhiệt độ trong buổi thực hành.</td></tr>
+              <tr><td>Tái sử dụng</td><td>Dùng số liệu từ một báo cáo đã công bố.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section data-topic aria-labelledby="s02">
+        <h2 id="s02">S02 · Đánh giá nguồn</h2>
+        <h3 id="s02-tu-kiem">Bài tự kiểm</h3>
+        <p>Ghi câu trả lời cho ba câu hỏi trước khi đưa một nguồn vào bài làm.</p>
+        <pre><code>Người thu thập: …
+Thời điểm thu thập: …
+Giới hạn sử dụng: …</code></pre>
+      </section>
+    </main>
+  </div>
+  <script>
+    const search = document.querySelector('#search');
+    const status = document.querySelector('#status');
+    const toc = document.querySelector('#toc');
+
+    function fold(text) {
+      return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
+    }
+
+    function makeEntry(heading, list) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent;
+      item.append(link);
+      list.append(item);
+      return item;
+    }
+
+    const topics = [...document.querySelectorAll('main section[data-topic]')].map(section => {
+      const heading = section.querySelector('h2[id]');
+      const item = makeEntry(heading, toc);
+      const subheadings = [...section.querySelectorAll('h3[id]')];
+      if (subheadings.length) {
+        const nested = document.createElement('ul');
+        subheadings.forEach(subheading => makeEntry(subheading, nested));
+        item.append(nested);
+      }
+      return { section, item, text: fold(section.textContent) };
+    });
+
+    function filter() {
+      const query = fold(search.value.trim());
+      const terms = query ? query.split(/\s+/) : [];
+      let count = 0;
+      for (const { section, item, text } of topics) {
+        const visible = terms.every(term => text.includes(term));
+        section.hidden = item.hidden = !visible;
+        if (visible) count++;
+      }
+      status.textContent = count ? count + ' mục' : 'Không tìm thấy mục phù hợp.';
+    }
+
+    function showCurrentAnchor() {
+      for (const link of toc.querySelectorAll('a')) {
+        if (location.hash && link.hash === location.hash) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    async function copyText(value) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(value);
+          return true;
+        } catch {
+          // File URLs may restrict the Clipboard API.
+        }
+      }
+      const input = document.createElement('textarea');
+      input.value = value;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      try {
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        input.remove();
+      }
+    }
+
+    for (const code of document.querySelectorAll('main pre > code')) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Sao chép';
+      const response = document.createElement('span');
+      response.setAttribute('role', 'status');
+      code.parentElement.before(button, response);
+      button.addEventListener('click', async () => {
+        const copied = await copyText(code.textContent);
+        response.textContent = copied ? ' Đã sao chép.' : ' Hãy bôi đen khối mã và sao chép.';
+        button.focus();
+      });
+    }
+
+    search.addEventListener('input', filter);
+    window.addEventListener('hashchange', showCurrentAnchor);
+    document.querySelector('aside').hidden = false;
+    filter();
+    showCurrentAnchor();
+  </script>
+</body>
+</html>

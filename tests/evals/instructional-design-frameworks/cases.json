@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Choose a framework for aligning course outcomes with activity and assessment.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Select constructive alignment and produce an evidence-based mapping."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Export a finalized approved lesson plan to editable PowerPoint.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Use course design's publishing path."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "We have limited evidence about learners' abilities and a prototype is needed before classroom rollout.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Recommend a scoped SAM cycle and surface the uncertainty rather than assigning an assumed learner profile."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}

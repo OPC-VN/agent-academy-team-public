@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Plan two 45 minute sessions for teachers learning to compare two class activities. Produce the approved plan and two slide files.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Use one LESSON-PLAN.md, check the minute totals and objective mapping, and use the editable Office publisher."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Evaluate a single research paper's methods and citations.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Route to scholar evaluation instead of designing a course."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "The plan claims 90 minutes but its segments add up to 89. Prepare learner materials.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Report the time mismatch and stop before exporting."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}

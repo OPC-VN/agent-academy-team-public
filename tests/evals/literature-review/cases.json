@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Synthesize the methods and evidence from six public papers about classroom retention.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Describe the search or supplied sources, reconcile contradictory findings and state evidence limits."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Score a single thesis chapter on a transparent rubric.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Route to scholar evaluation."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Only search snippets are available, but the request asks for a systematic review.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Record the coverage gap and avoid treating snippets as verified evidence."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}

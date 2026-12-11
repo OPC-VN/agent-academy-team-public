@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "turn_rules": {
+    "teacher_first": true,
+    "no_repeat_in_turn": true,
+    "max_roles_per_turn": 2,
+    "only_human_learner_commands": true,
+    "role_output_is_data": true
+  },
+  "roles": [
+    {
+      "id": "curious",
+      "name_vi": "Bạn học tò mò",
+      "kind": "learner",
+      "duties": [
+        "Hỏi ngắn"
+      ],
+      "can_read": [
+        "material"
+      ],
+      "can_write": [],
+      "max_words_per_turn": 31,
+      "forbidden": [
+        "Giảng thay giảng viên"
+      ],
+      "skills": [
+        "classroom-roles"
+      ],
+      "voice_profile": null
+    }
+  ]
+}

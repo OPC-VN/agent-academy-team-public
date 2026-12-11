@@ -1,0 +1,21 @@
+Chủ đề phản hồi CV · {tên học viên}
+
+Chào {tên học viên},
+
+Cảm ơn em đã gửi hồ sơ cho vị trí {vị trí nếu có}.
+
+Điểm mạnh
+{Nêu một điểm mạnh có thể xác định từ hồ sơ hoặc sản phẩm.}
+
+Điểm cần cải thiện
+{Giải thích phần minh chứng còn thiếu hoặc thông tin chưa rõ.}
+
+Việc nên làm trước
+1. {Nêu hành động cụ thể và cách tự kiểm.}
+2. {Bổ sung nếu cần.}
+
+Điểm theo tiêu chí của khóa là {điểm}/10. {Nêu căn cứ ngắn và đầu mục cần trao đổi nếu có.}
+{Nếu có bản Word đính kèm, hướng dẫn mở nhận xét trong thẻ Review.}
+
+Trân trọng,
+{người hướng dẫn}

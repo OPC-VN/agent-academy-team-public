@@ -1,0 +1,20 @@
+# Bộ thẻ giả lập để kiểm thử, không phải dữ liệu thật.
+example: true
+cards:
+  - Card_ID: FC001
+    Front: "DAX dùng để làm gì trong Power BI?"
+    Back: "Tính toán đo lường (measure) trên mô hình dữ liệu."
+    Concept: "DAX cơ bản"
+    Source: "bai-03.md:mục 2"
+    Difficulty: Easy
+  - Card_ID: FC002
+    Front: "<script>alert(1)</script> hiển thị thế nào?"
+    Back: "Phải thoát thành văn bản thường."
+    Concept: "An toàn HTML"
+    Source: "chưa có nguồn"
+    Difficulty: Medium
+  - Front: "Hàm CALCULATE làm gì?"
+    Back: "Đổi ngữ cảnh lọc.\n\tXuống dòng và tab trong ô."
+    Concept: "DAX cơ bản"
+    Source: "bai-04.md:mục 1"
+    Difficulty: Hard

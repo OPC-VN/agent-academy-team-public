@@ -1,0 +1,34 @@
+# Hồ sơ MẪU giả lập, không phải người thật. Hồ sơ thật chỉ nằm ở ACADEMY_WORK/learners/<learner_id>.yaml.
+learner_id: mau-hoc-vien-01
+example: true
+goals:
+  - đọc được biểu đồ cột và biểu đồ đường trong báo cáo hằng tháng
+concepts:
+  measure-vs-column:
+    state: unsure
+    evidence: tự nói đã từng dùng nhưng chưa làm được ví dụ nhỏ
+    updated: 2026-01-10
+    source: learner_claim
+  relationship-basics:
+    state: known
+    evidence: làm đúng 3/3 câu tiền kiểm về quan hệ một-nhiều
+    updated: 2026-01-10
+    source: assessed
+  filter-context:
+    state: unknown
+    evidence: không giải thích được vì sao số tổng đổi khi lọc
+    updated: 2026-01-12
+    source: observed
+common_errors:
+  - nhầm cột tính toán với measure
+sessions:
+  - date: 2026-01-10
+    topic: tiền kiểm mô hình dữ liệu
+    notes: nắm quan hệ, còn mơ hồ về measure
+preferences:
+  example-style:
+    value: ví dụ có số liệu bán hàng trước, định nghĩa sau
+    scope: course
+  pace:
+    value: chia nhỏ từng bước, nghỉ hỏi sau mỗi bước
+    scope: all

@@ -1,0 +1,7 @@
+{
+  "name": "Agent Academy Team",
+  "tagline": "Course design and learner assessment with human review.",
+  "languages": ["en", "vi"],
+  "demo_kinds": ["doc"],
+  "publishable": true
+}

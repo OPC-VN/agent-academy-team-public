@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:academy:classroom:v1:script",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenes"
+  ],
+  "properties": {
+    "scenes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "markdown",
+              "actions"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+              },
+              "type": {
+                "const": "slide"
+              },
+              "markdown": {
+                "type": "string",
+                "minLength": 1
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "role_id",
+                        "text",
+                        "source_ids"
+                      ],
+                      "properties": {
+                        "type": {
+                          "const": "speech"
+                        },
+                        "role_id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9-]{1,31}$"
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^D[1-9][0-9]*$"
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "key_point_index"
+                      ],
+                      "properties": {
+                        "type": {
+                          "const": "highlight"
+                        },
+                        "key_point_index": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "prompt"
+                      ],
+                      "properties": {
+                        "type": {
+                          "const": "discussion"
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "quiz"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+              },
+              "type": {
+                "const": "quiz"
+              },
+              "quiz": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "questions"
+                ],
+                "properties": {
+                  "questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "type",
+                        "prompt",
+                        "choices",
+                        "correct_choice_ids",
+                        "hint",
+                        "explanation"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+                        },
+                        "type": {
+                          "enum": [
+                            "true_false",
+                            "single",
+                            "multiple"
+                          ]
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "choices": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "id",
+                              "text"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+                              },
+                              "text": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          },
+                          "minItems": 2
+                        },
+                        "correct_choice_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        },
+                        "hint": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "explanation": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "type": {
+                                "const": "true_false"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "choices": {
+                                "maxItems": 2
+                              },
+                              "correct_choice_ids": {
+                                "maxItems": 1
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "type": {
+                                "const": "single"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "correct_choice_ids": {
+                                "maxItems": 1
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "type": "essay",
+      "prompt": "Dữ liệu nào dùng để học?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tài liệu giả"
+        },
+        {
+          "id": "b",
+          "text": "Thông tin cá nhân"
+        }
+      ],
+      "correct_choice_ids": [
+        "a"
+      ],
+      "hint": "Xem đoạn D1.",
+      "explanation": "Bộ mẫu chỉ dùng tài liệu giả."
+    }
+  ]
+}

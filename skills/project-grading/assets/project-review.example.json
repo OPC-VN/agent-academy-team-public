@@ -1,0 +1,84 @@
+{
+  "schema": "project-review/1",
+  "project_name": "Đề xuất kế hoạch tuần",
+  "rubric_version": "general/1",
+  "confirmed": false,
+  "total_score": 80,
+  "scores": {
+    "requirement": {
+      "score": 20,
+      "comment": "Minh chứng đáp ứng tiêu chí ở mức tốt."
+    },
+    "technical": {
+      "score": 20,
+      "comment": "Minh chứng đáp ứng tiêu chí ở mức tốt."
+    },
+    "insight": {
+      "score": 16,
+      "comment": "Minh chứng đáp ứng tiêu chí ở mức tốt."
+    },
+    "presentation": {
+      "score": 12,
+      "comment": "Minh chứng đáp ứng tiêu chí ở mức tốt."
+    },
+    "polish": {
+      "score": 12,
+      "comment": "Minh chứng đáp ứng tiêu chí ở mức tốt."
+    }
+  },
+  "evidence": [
+    {
+      "artifact_type": "report",
+      "criterion_id": "requirement",
+      "observation": "Đủ dải việc và thời gian cần nộp.",
+      "evidence_ref": "Mục 1",
+      "limitations": "Ví dụ sử dụng dữ liệu giả lập."
+    },
+    {
+      "artifact_type": "report",
+      "criterion_id": "technical",
+      "observation": "Tổng thời gian khớp lịch làm việc.",
+      "evidence_ref": "Mục 2, bảng lịch",
+      "limitations": "Ví dụ sử dụng dữ liệu giả lập."
+    },
+    {
+      "artifact_type": "report",
+      "criterion_id": "insight",
+      "observation": "Có lý do dành thời gian dự phòng.",
+      "evidence_ref": "Mục 3, dòng 2",
+      "limitations": "Ví dụ sử dụng dữ liệu giả lập."
+    },
+    {
+      "artifact_type": "report",
+      "criterion_id": "presentation",
+      "observation": "Bảng có nhãn ngày và thời gian.",
+      "evidence_ref": "Mục 2, bảng lịch",
+      "limitations": "Ví dụ sử dụng dữ liệu giả lập."
+    },
+    {
+      "artifact_type": "report",
+      "criterion_id": "polish",
+      "observation": "Có các bước cập nhật kế hoạch.",
+      "evidence_ref": "Mục 4",
+      "limitations": "Ví dụ sử dụng dữ liệu giả lập."
+    }
+  ],
+  "strengths": [
+    {
+      "title": "Phương pháp rõ",
+      "detail": "Người đọc theo được cách ghép việc vào lịch."
+    }
+  ],
+  "weaknesses": [
+    {
+      "title": "Thiếu ca phát sinh",
+      "detail": "Chưa thử trường hợp thời gian dự phòng bị dùng hết."
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Thử một việc gấp",
+      "detail": "Ghi lại khoản thời gian dự phòng còn lại sau khi điều chỉnh."
+    }
+  ]
+}

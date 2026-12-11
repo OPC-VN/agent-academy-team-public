@@ -1,0 +1,943 @@
+openapi: "3.1.0"
+info:
+  title: "Academy Classroom API"
+  version: "1.0.0"
+  description: "Contract for classroom/1. Operations shown here are staged across the classroom implementation sprints."
+tags:
+  -
+    name: "classroom"
+    description: "Browser-facing routes. Standalone uses its loopback session cookie. Orbit uses its own authenticated proxy and attaches the session CSRF header."
+  -
+    name: "host"
+    description: "Loopback embedded host only. Never routable from the browser."
+security:
+  -
+    StandaloneSession: []
+  -
+    StandaloneLocalSession: []
+  -
+    OrbitSession: []
+    OrbitCsrf: []
+  -
+    HostToken: []
+paths:
+  "/api/classroom/status":
+    get:
+      operationId: "getStatus"
+      summary: "Get the runtime status"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "mode"
+                  - "engine"
+                  - "opcos_detected"
+                  - "budget"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  mode:
+                    enum:
+                      - "standalone"
+                      - "embedded"
+                  engine:
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "kind"
+                      - "ready"
+                      - "reason"
+                    properties:
+                      kind:
+                        type: "string"
+                      ready:
+                        type: "boolean"
+                      reason:
+                        type:
+                          - "string"
+                          - "null"
+                  opcos_detected:
+                    type: "boolean"
+                  budget:
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "session_cap"
+                      - "daily_cap"
+                      - "used_today"
+                    properties:
+                      session_cap:
+                        type: "integer"
+                        minimum: 1
+                        maximum: 200
+                      daily_cap:
+                        type: "integer"
+                        minimum: 1
+                        maximum: 1000
+                      used_today:
+                        type: "integer"
+                        minimum: 0
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/settings":
+    get:
+      operationId: "getSettings"
+      summary: "Get the current model turn settings"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "max_model_turns_per_session"
+                  - "max_model_turns_per_day"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  max_model_turns_per_session:
+                    type: "integer"
+                    minimum: 1
+                    maximum: 200
+                  max_model_turns_per_day:
+                    type: "integer"
+                    minimum: 1
+                    maximum: 1000
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+    put:
+      operationId: "updateSettings"
+      summary: "Update future session and current day limits"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "../schemas/settings.schema.json"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "max_model_turns_per_session"
+                  - "max_model_turns_per_day"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  max_model_turns_per_session:
+                    type: "integer"
+                    minimum: 1
+                    maximum: 200
+                  max_model_turns_per_day:
+                    type: "integer"
+                    minimum: 1
+                    maximum: 1000
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions":
+    get:
+      operationId: "listSessions"
+      summary: "List sessions owned by the active account"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "sessions"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  sessions:
+                    type: "array"
+                    items:
+                      "$ref": "#/components/schemas/SessionSummary"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+    post:
+      operationId: "createSession"
+      summary: "Create a classroom or tutor session"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "title"
+                - "goal"
+                - "mode"
+              properties:
+                title:
+                  type: "string"
+                goal:
+                  type: "string"
+                mode:
+                  enum:
+                    - "tutor"
+                    - "classroom"
+      responses:
+        "201":
+          description: "Session created"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "session_id"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  session_id:
+                    type: "string"
+                    pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    get:
+      operationId: "getSession"
+      summary: "Get an owned session"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "title"
+                  - "goal"
+                  - "mode"
+                  - "session_id"
+                  - "status"
+                  - "document"
+                  - "budget"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  title:
+                    type: "string"
+                  goal:
+                    type: "string"
+                  mode:
+                    enum:
+                      - "tutor"
+                      - "classroom"
+                  session_id:
+                    type: "string"
+                    pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+                  status:
+                    type: "string"
+                  document:
+                    anyOf:
+                      -
+                        type: "object"
+                        additionalProperties: false
+                        required:
+                          - "chunks"
+                          - "chars"
+                        properties:
+                          chunks:
+                            type: "integer"
+                            minimum: 1
+                          chars:
+                            type: "integer"
+                            minimum: 1
+                            maximum: 80000
+                      -
+                        type: "null"
+                  budget:
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "used"
+                      - "cap"
+                    properties:
+                      used:
+                        type: "integer"
+                        minimum: 0
+                      cap:
+                        type: "integer"
+                        minimum: 1
+                        maximum: 200
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/document":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    post:
+      operationId: "putDocument"
+      summary: "Ingest and summarize the session document"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "filename"
+                - "content_base64"
+              properties:
+                filename:
+                  type: "string"
+                  minLength: 1
+                content_base64:
+                  type: "string"
+                  contentEncoding: "base64"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "chunks"
+                  - "chars"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  chunks:
+                    type: "integer"
+                    minimum: 1
+                  chars:
+                    type: "integer"
+                    minimum: 1
+                    maximum: 80000
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/ask":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    post:
+      operationId: "askQuestion"
+      summary: "Submit a question in an owned session"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "text"
+              properties:
+                text:
+                  type: "string"
+                  minLength: 1
+                choice_id:
+                  type: "string"
+                  pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                oneOf:
+                  -
+                    "$ref": "#/components/schemas/TurnDone"
+                  -
+                    "$ref": "#/components/schemas/NeedsEngine"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/outline/generate":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    post:
+      operationId: "generateOutline"
+      summary: "Generate a draft outline"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                oneOf:
+                  -
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "api"
+                      - "outline"
+                    properties:
+                      api:
+                        const: "classroom/1"
+                      outline:
+                        "$ref": "../schemas/outline.schema.json"
+                  -
+                    "$ref": "#/components/schemas/NeedsEngine"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/outline":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    put:
+      operationId: "updateOutline"
+      summary: "Save an edited draft outline"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "../schemas/outline.schema.json"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "outline"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  outline:
+                    "$ref": "../schemas/outline.schema.json"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/outline/approve":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    post:
+      operationId: "approveOutline"
+      summary: "Approve the current outline"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "status"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  status:
+                    const: "done"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/script/generate":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    post:
+      operationId: "generateScript"
+      summary: "Generate the script from the approved outline"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                oneOf:
+                  -
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "api"
+                      - "script"
+                    properties:
+                      api:
+                        const: "classroom/1"
+                      script:
+                        "$ref": "../schemas/script.schema.json"
+                  -
+                    "$ref": "#/components/schemas/NeedsEngine"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/playback":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    post:
+      operationId: "controlPlayback"
+      summary: "Change playback position or raise a hand"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "action"
+              properties:
+                action:
+                  enum:
+                    - "play"
+                    - "pause"
+                    - "next"
+                    - "prev"
+                    - "raise_hand"
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "events"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  events:
+                    type: "array"
+                    items:
+                      "$ref": "../schemas/event.schema.json"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/quiz/answers":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+    post:
+      operationId: "submitQuizAnswers"
+      summary: "Score quiz answers"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "answers"
+              properties:
+                answers:
+                  type: "array"
+                  items:
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "question_id"
+                      - "choice_ids"
+                    properties:
+                      question_id:
+                        type: "string"
+                        pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+                      choice_ids:
+                        type: "array"
+                        items:
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+                        uniqueItems: true
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required:
+                  - "api"
+                  - "score"
+                  - "total"
+                  - "questions"
+                properties:
+                  api:
+                    const: "classroom/1"
+                  score:
+                    type: "integer"
+                    minimum: 0
+                  total:
+                    type: "integer"
+                    minimum: 0
+                  questions:
+                    type: "array"
+                    items:
+                      type: "object"
+                      additionalProperties: false
+                      required:
+                        - "question_id"
+                        - "correct"
+                        - "explanation"
+                      properties:
+                        question_id:
+                          type: "string"
+                          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+                        correct:
+                          type: "boolean"
+                        explanation:
+                          type: "string"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/api/classroom/sessions/{id}/events":
+    parameters:
+      -
+        name: "id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+      -
+        name: "after"
+        in: "query"
+        required: false
+        schema:
+          type: "integer"
+          minimum: 0
+          default: 0
+    get:
+      operationId: "getEvents"
+      summary: "Stream events for an owned session after a sequence cursor"
+      responses:
+        "200":
+          description: "Server-sent events. Each data field contains a classroom event object."
+          content:
+            "text/event-stream":
+              schema:
+                type: "string"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+      tags:
+        - "classroom"
+  "/host/v1/steps/{step_id}/results":
+    parameters:
+      -
+        name: "step_id"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+      -
+        name: "X-Classroom-Account"
+        in: "header"
+        required: true
+        schema:
+          type: "string"
+          minLength: 1
+        description: "Bound by the trusted embedded host to the authenticated account."
+    post:
+      operationId: "submitEngineResults"
+      summary: "Deliver engine results for an owned pending step"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+              required:
+                - "results"
+              properties:
+                results:
+                  type: "array"
+                  minItems: 1
+                  items:
+                    "$ref": "../schemas/engine-result.schema.json"
+      tags:
+        - "host"
+      security:
+        -
+          HostToken: []
+      responses:
+        "200":
+          description: "Success"
+          content:
+            "application/json":
+              schema:
+                oneOf:
+                  -
+                    "$ref": "#/components/schemas/TurnDone"
+                  -
+                    "$ref": "#/components/schemas/NeedsEngine"
+                  -
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "api"
+                      - "status"
+                      - "outline"
+                    properties:
+                      api:
+                        const: "classroom/1"
+                      status:
+                        const: "done"
+                      outline:
+                        "$ref": "../schemas/outline.schema.json"
+                  -
+                    type: "object"
+                    additionalProperties: false
+                    required:
+                      - "api"
+                      - "status"
+                      - "script"
+                    properties:
+                      api:
+                        const: "classroom/1"
+                      status:
+                        const: "done"
+                      script:
+                        "$ref": "../schemas/script.schema.json"
+        "501":
+          "$ref": "#/components/responses/NotImplemented"
+        default:
+          "$ref": "#/components/responses/Error"
+components:
+  securitySchemes:
+    StandaloneSession:
+      type: "apiKey"
+      in: "cookie"
+      name: "academy_classroom_session"
+      description: "Legacy contract identifier. The loopback server issues StandaloneLocalSession."
+    StandaloneLocalSession:
+      type: "apiKey"
+      in: "cookie"
+      name: "cls_session"
+    OrbitSession:
+      type: "apiKey"
+      in: "cookie"
+      name: "orbit_session"
+    OrbitCsrf:
+      type: "apiKey"
+      in: "header"
+      name: "X-Orbit-CSRF"
+      description: "Required for Orbit cookie-authenticated API requests. Standalone and the embedded host use their own authentication."
+    HostToken:
+      type: "apiKey"
+      in: "header"
+      name: "X-Academy-Token"
+  schemas:
+    Error:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "api"
+        - "error"
+      properties:
+        api:
+          const: "classroom/1"
+        error:
+          type: "object"
+          additionalProperties: false
+          required:
+            - "code"
+            - "message"
+          properties:
+            code:
+              type: "string"
+            message:
+              type: "string"
+    SessionSummary:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "title"
+        - "goal"
+        - "mode"
+        - "session_id"
+        - "status"
+      properties:
+        title:
+          type: "string"
+        goal:
+          type: "string"
+        mode:
+          enum:
+            - "tutor"
+            - "classroom"
+        session_id:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+        status:
+          type: "string"
+    NeedsEngine:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "api"
+        - "status"
+        - "step_id"
+        - "engine_requests"
+      properties:
+        api:
+          const: "classroom/1"
+        status:
+          const: "needs_engine"
+        step_id:
+          type: "string"
+          pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$"
+        engine_requests:
+          type: "array"
+          minItems: 1
+          items:
+            "$ref": "../schemas/engine-request.schema.json"
+    TurnDone:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "api"
+        - "status"
+        - "events"
+      properties:
+        api:
+          const: "classroom/1"
+        status:
+          const: "done"
+        events:
+          type: "array"
+          items:
+            "$ref": "../schemas/event.schema.json"
+  responses:
+    Error:
+      description: "Request could not be processed."
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"
+    NotImplemented:
+      description: "Operation is reserved for a later implementation sprint."
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/Error"

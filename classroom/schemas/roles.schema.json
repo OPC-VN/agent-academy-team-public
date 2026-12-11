@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:academy:classroom:v1:roles",
+  "title": "Classroom role catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "turn_rules",
+    "roles"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "turn_rules": {
+      "$ref": "#/$defs/turn_rules"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/role"
+      }
+    }
+  },
+  "$defs": {
+    "turn_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "teacher_first",
+        "no_repeat_in_turn",
+        "max_roles_per_turn",
+        "only_human_learner_commands",
+        "role_output_is_data"
+      ],
+      "properties": {
+        "teacher_first": {
+          "const": true
+        },
+        "no_repeat_in_turn": {
+          "const": true
+        },
+        "max_roles_per_turn": {
+          "const": 2
+        },
+        "only_human_learner_commands": {
+          "const": true
+        },
+        "role_output_is_data": {
+          "const": true
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name_vi",
+        "kind",
+        "duties",
+        "can_read",
+        "can_write",
+        "max_words_per_turn",
+        "forbidden",
+        "skills",
+        "voice_profile"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,31}$"
+        },
+        "name_vi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "director",
+            "teacher",
+            "assistant",
+            "learner",
+            "tutor",
+            "human_learner"
+          ]
+        },
+        "duties": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "can_read": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "material",
+              "transcript",
+              "outline",
+              "learner_profile",
+              "board"
+            ]
+          }
+        },
+        "can_write": {
+          "type": "array",
+          "uniqueItems": true,
+          "default": [],
+          "items": {
+            "enum": [
+              "board",
+              "learner_profile_notes"
+            ]
+          }
+        },
+        "max_words_per_turn": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 200
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "skills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "course-design",
+              "exam-design",
+              "project-grading",
+              "project-feedback",
+              "powerbi-project-grading",
+              "resume-review",
+              "course-cheatsheet-site",
+              "literature-review",
+              "scholar-evaluation",
+              "instructional-design-frameworks",
+              "docx-publishing",
+              "classroom-roles"
+            ]
+          }
+        },
+        "voice_profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile_protocol": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "not": {
+                  "const": "tutor"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "can_write": {
+                "not": {
+                  "contains": {
+                    "const": "learner_profile_notes"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "learner",
+                  "director"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "can_read": {
+                "not": {
+                  "contains": {
+                    "const": "learner_profile"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "learner",
+                  "human_learner"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "can_write": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "director"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "can_read": {
+                "not": {
+                  "contains": {
+                    "const": "material"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "learner"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "max_words_per_turn": {
+                "maximum": 30
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

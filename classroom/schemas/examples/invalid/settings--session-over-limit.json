@@ -1,0 +1,4 @@
+{
+  "max_model_turns_per_session": 201,
+  "max_model_turns_per_day": 120
+}

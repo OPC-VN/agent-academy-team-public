@@ -1,0 +1,31 @@
+{
+  "name": "agent-academy-team",
+  "version": "0.5.0",
+  "description": "Design courses and exams, create editable materials, and assess learner projects with evidence and instructor review.",
+  "author": {
+    "name": "Nguyễn Quang Đức",
+    "email": "ducnguyen.ams@gmail.com",
+    "url": "https://opc-os.one"
+  },
+  "license": "MIT",
+  "keywords": [
+    "training",
+    "course-design",
+    "exam-design",
+    "grading",
+    "feedback",
+    "resume-review",
+    "literature-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Academy Team",
+    "shortDescription": "Course design, exam design, grading and feedback for trainers",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ]
+  }
+}

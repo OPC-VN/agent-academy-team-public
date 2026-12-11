@@ -1,0 +1,11 @@
+{
+  "seq": 1,
+  "type": "utterance",
+  "data": {
+    "role_id": "tutor",
+    "text": "Chào bạn.",
+    "source_ids": [
+      "D1"
+    ]
+  }
+}

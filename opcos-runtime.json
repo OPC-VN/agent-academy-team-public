@@ -1,0 +1,22 @@
+{
+  "schema": "opcos-runtime-needs/1",
+  "repoKey": "agent-academy-team",
+  "needs": [
+    {
+      "scope": "own",
+      "category": "venvs",
+      "key": "authoring",
+      "python": "3.12",
+      "install": {
+        "requirements": [
+          "requirements-authoring.txt"
+        ],
+        "torch": false
+      },
+      "paths": {
+        "dir_rel": 76,
+        "file_rel": 113
+      }
+    }
+  ]
+}

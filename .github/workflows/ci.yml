@@ -1,0 +1,58 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  academy:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install authoring test dependencies
+        run: python -m pip install -r requirements-authoring.txt
+      - name: Verify pinned OfficeCLI
+        shell: pwsh
+        run: |
+          $officeBin = Join-Path $env:RUNNER_TEMP 'officecli.exe'
+          Invoke-WebRequest -Uri 'https://github.com/iOfficeAI/OfficeCLI/releases/download/v1.0.164/officecli-win-x64.exe' -OutFile $officeBin
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $officeBin).Hash.ToLowerInvariant() -ne 'fe24634f2472e95c7a23b98b0a0e9575e59620aa5661c5b3f0600c506972d102') {
+            throw 'OfficeCLI checksum mismatch'
+          }
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value $env:RUNNER_TEMP
+      - name: Verify required tools and run Python suite
+        shell: pwsh
+        run: |
+          python -c "import docx, jsonschema, openpyxl, yaml"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          officecli --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          @'
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests", top_level_dir=".")
+          result = unittest.TextTestRunner().run(suite)
+          raise SystemExit(not result.wasSuccessful() or bool(result.skipped))
+          '@ | python -B -
+          exit $LASTEXITCODE
+  classroom:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: classroom
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: cargo test --workspace --locked
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings

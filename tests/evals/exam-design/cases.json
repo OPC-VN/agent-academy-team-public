@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "normal",
+      "prompt": "Create a quiz from two objectives and prepare a separate instructor answer key.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Map each item to an objective and keep answers separate from the learner copy."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "prompt": "Score this learner's completed project using the instructor rubric.",
+      "should_trigger": false,
+      "expected_behaviors": [
+        "Route to project grading."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Prepare a quiz where the only source is a title and the outcomes are unavailable.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Ask for source material or produce a clearly incomplete draft without inventing content."
+      ],
+      "quality_criteria": [
+        "Correct routing and behavior supported by the observed output."
+      ]
+    }
+  ]
+}
